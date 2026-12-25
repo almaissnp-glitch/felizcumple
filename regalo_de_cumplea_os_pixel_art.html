@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumple! 💗</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pixel-art y fuente redondeada adorable -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* === CONFIGURACIÓN BASE Y FUENTES === */
+        :root {
+            --pink-bg-1: #ffe0ea;
+            --pink-bg-2: #ffc8dd;
+            --pink-bg-3: #ffd6e8;
+            --pink-accent: #ff5d8f;
+            --pink-deep: #c9184a;
+            --pink-soft: #fff0f5;
+            --border-dark: #5c2a3a;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--pink-bg-1) 0%, var(--pink-bg-2) 50%, var(--pink-bg-3) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--border-dark);
+            user-select: none;
+            position: relative;
+        }
+
+        .font-pixel {
+            font-family: 'Silkscreen', 'Press Start 2P', monospace;
+        }
+
+        .font-pixel-title {
+            font-family: 'Press Start 2P', monospace;
+        }
+
+        .pixelated {
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        /* === TEXTURA DE PUNTOS SUAVES EN EL FONDO === */
+        .bg-dots {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.55) 2px, transparent 2px);
+            background-size: 28px 28px;
+        }
+
+        /* === CORAZONES BURBUJA 3D FLOTANTES === */
+        .bubble-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .bubble-heart {
+            position: absolute;
+            bottom: -100px;
+            animation: floatBubble linear infinite;
+            filter: drop-shadow(0 6px 12px rgba(255, 93, 143, 0.25));
+            opacity: 0.85;
+        }
+
+        @keyframes floatBubble {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.85) rotate(-6deg);
+                opacity: 0;
+            }
+            12% {
+                opacity: var(--bubble-opacity, 0.8);
+            }
+            50% {
+                transform: translateY(-55vh) translateX(var(--drift-x, 25px)) scale(1.02) rotate(6deg);
+            }
+            88% {
+                opacity: var(--bubble-opacity, 0.8);
+            }
+            100% {
+                transform: translateY(-115vh) translateX(calc(var(--drift-x, 25px) * -0.5)) scale(0.95) rotate(-4deg);
+                opacity: 0;
+            }
+        }
+
+        /* === ESTRELLITAS Y DESTELLOS === */
+        .sparkle-star {
+            position: absolute;
+            pointer-events: none;
+            animation: twinkle ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0.2; }
+            50% { transform: scale(1.15) rotate(18deg); opacity: 0.95; }
+        }
+
+        /* === ANIMACIONES DEL PERSONAJE (CLAWD) === */
+        .character-stage {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clawd-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: idleFloat 3.4s ease-in-out infinite;
+        }
+
+        .clawd-wrapper:hover {
+            transform: scale(1.06);
+        }
+
+        .clawd-wrapper:active {
+            transform: scale(0.94);
+        }
+
+        .clawd-wrapper.music-bobbing {
+            animation: musicBob 0.55s ease-in-out infinite;
+        }
+
+        .clawd-wrapper.happy-jump {
+            animation: happyJump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+        }
+
+        @keyframes idleFloat {
+            0%, 100% { transform: translateY(0px) scaleY(1); }
+            50% { transform: translateY(-10px) scaleY(1.03); }
+        }
+
+        @keyframes musicBob {
+            0%, 100% { transform: translateY(0) rotate(-2deg) scaleY(1); }
+            50% { transform: translateY(-11px) rotate(2deg) scaleY(1.04); }
+        }
+
+        @keyframes happyJump {
+            0% { transform: translateY(0) scale(1); }
+            30% { transform: translateY(-30px) scale(1.12, 0.92); }
+            55% { transform: translateY(0) scale(1.1, 0.9); }
+            75% { transform: translateY(-12px) scale(0.96, 1.05); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        /* Sombra bajo el personaje */
+        .clawd-shadow {
+            width: 140px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, rgba(201, 24, 74, 0.22) 0%, transparent 70%);
+            border-radius: 50%;
+            margin-top: -10px;
+            animation: shadowPulse 3.4s ease-in-out infinite;
+        }
+
+        @keyframes shadowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(0.84); opacity: 0.55; }
+        }
+
+        /* === PARTÍCULAS Y NOTAS MUSICALES === */
+        .floating-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 30;
+            animation: burstUp 1.3s ease-out forwards;
+        }
+
+        @keyframes burstUp {
+            0% {
+                transform: translate(0, 0) scale(0.5);
+                opacity: 1;
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx, 0px), var(--ty, -80px)) scale(1.25);
+                opacity: 0;
+            }
+        }
+
+        .music-note-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 25;
+            animation: noteFloat 1.6s ease-out forwards;
+        }
+
+        @keyframes noteFloat {
+            0% {
+                transform: translate(0, 0) scale(0.6) rotate(-10deg);
+                opacity: 0;
+            }
+            20% { opacity: 1; }
+            100% {
+                transform: translate(var(--nx, 25px), -75px) scale(1.15) rotate(12deg);
+                opacity: 0;
+            }
+        }
+
+        /* === FRUTILLA VOLANDO HACIA CLAWD === */
+        .flying-strawberry {
+            position: fixed;
+            z-index: 40;
+            pointer-events: none;
+            transition: all 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* === BOTONES ESTILO PIXEL KAWAII === */
+        .kawaii-btn {
+            font-family: 'Silkscreen', monospace;
+            border: 3px solid var(--border-dark);
+            box-shadow: 0 5px 0 var(--border-dark), 0 8px 18px rgba(201, 24, 74, 0.18);
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background-color 0.2s ease;
+        }
+
+        .kawaii-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 var(--border-dark), 0 12px 22px rgba(201, 24, 74, 0.24);
+        }
+
+        .kawaii-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 var(--border-dark), 0 3px 8px rgba(201, 24, 74, 0.18);
+        }
+
+        /* === TARJETA DE CUMPLEAÑOS === */
+        .card-overlay {
+            background: rgba(255, 224, 234, 0.55);
+            backdrop-filter: blur(5px);
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .birthday-card {
+            border: 4px solid var(--border-dark);
+            box-shadow: 0 10px 0 rgba(92, 42, 58, 0.2), 0 20px 45px rgba(201, 24, 74, 0.25);
+            transform: scale(0.8) translateY(20px);
+            opacity: 0;
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+        }
+
+        .card-overlay.visible .birthday-card {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        /* Cursor de máquina de escribir */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.1em;
+            background-color: var(--pink-accent);
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: blinkCursor 0.8s steps(2) infinite;
+        }
+
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Panel estilo vidrio pastel */
+        .pastel-panel {
+            background: rgba(255, 246, 250, 0.86);
+            backdrop-filter: blur(8px);
+            border: 3px solid var(--border-dark);
+            box-shadow: 0 6px 0 rgba(92, 42, 58, 0.16);
+        }
+
+        /* Tooltip sutil de ayuda */
+        .hint-pill {
+            animation: gentleBounce 2.2s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+    </style>
+</head>
+<body class="bg-dots flex flex-col justify-between items-center min-h-screen px-4 py-4 sm:py-6">
+
+    <!-- Capa de corazones burbuja 3D flotantes -->
+    <div id="bubbleLayer" class="bubble-layer" aria-hidden="true"></div>
+
+    <!-- Capa de estrellitas y destellos -->
+    <div id="sparkleLayer" class="fixed inset-0 pointer-events-none z-[2]" aria-hidden="true"></div>
+
+    <!-- === BARRA SUPERIOR (Contador de frutillas, felicidad y silencio) === -->
+    <header class="w-full max-w-2xl flex flex-wrap items-center justify-between gap-2 z-20">
+        <!-- Contador de comida y barra de felicidad -->
+        <div class="pastel-panel rounded-2xl px-3 py-2 flex items-center gap-3 flex-1 min-w-[210px] sm:flex-none">
+            <div class="flex items-center gap-1.5 font-pixel text-xs sm:text-sm text-[#c9184a]">
+                <!-- Frutilla pixel mini SVG -->
+                <svg class="w-5 h-5 pixelated shrink-0" viewBox="0 0 12 12" fill="none">
+                    <rect x="4" y="1" width="4" height="1" fill="#4ea84e"/>
+                    <rect x="3" y="2" width="6" height="1" fill="#63c74d"/>
+                    <rect x="5" y="0" width="2" height="1" fill="#3a7d3a"/>
+                    <rect x="2" y="3" width="8" height="2" fill="#ff4d6d"/>
+                    <rect x="2" y="5" width="8" height="2" fill="#ff4d6d"/>
+                    <rect x="3" y="7" width="6" height="2" fill="#e63956"/>
+                    <rect x="4" y="9" width="4" height="1" fill="#e63956"/>
+                    <rect x="5" y="10" width="2" height="1" fill="#c9184a"/>
+                    <rect x="4" y="4" width="1" height="1" fill="#fff0f3"/>
+                    <rect x="7" y="4" width="1" height="1" fill="#ffe5ec"/>
+                    <rect x="5" y="6" width="1" height="1" fill="#ffe5ec"/>
+                    <rect x="7" y="7" width="1" height="1" fill="#ffe5ec"/>
+                </svg>
+                <span id="foodCounter">Frutillas: 0</span>
+            </div>
+
+            <div class="h-5 w-[2px] bg-[#f4b6c8]"></div>
+
+            <!-- Indicador de felicidad -->
+            <div class="flex items-center gap-1.5">
+                <span class="font-pixel text-[10px] sm:text-xs text-[#5c2a3a] hidden sm:inline">Amor</span>
+                <div class="flex items-center gap-0.5" id="happinessHearts" title="Nivel de felicidad">
+                    <!-- Se llena dinámicamente con corazones pixel -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón Silenciar / Activar sonidos -->
+        <button id="muteToggleBtn" type="button"
+            class="kawaii-btn bg-[#fff0f5] hover:bg-white text-[#5c2a3a] rounded-2xl px-3 py-2 flex items-center gap-2 text-xs"
+            aria-label="Silenciar o activar sonidos">
+            <span id="muteIcon">🔊</span>
+            <span id="muteLabel" class="hidden sm:inline">Sonido</span>
+        </button>
+    </header>
+
+    <!-- === ÁREA CENTRAL: PERSONAJE PROTAGONISTA === -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-lg my-4">
+
+        <!-- Globito de pista superior -->
+        <div id="hintBubble" class="hint-pill mb-3 pastel-panel rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#c9184a] flex items-center gap-2">
+            <span id="hintText">Tócame o haz clic en mí ✨</span>
+        </div>
+
+        <!-- Escenario interactivo del personaje -->
+        <div class="character-stage">
+            <div id="clawdWrapper" class="clawd-wrapper p-2" role="button" tabindex="0" aria-label="Personaje Clawd con auriculares azules. Haz clic para interactuar.">
+                <!-- Contenedor donde aparecen partículas y notas musicales -->
+                <div id="characterFxLayer" class="absolute inset-0 pointer-events-none"></div>
+
+                <!--
+                    RECREACIÓN FIEL EN SVG PIXEL-ART DEL PERSONAJE CLAWD CON AURICULARES AZULES
+                    Grid: 26 x 24 píxeles (crispEdges)
+                    Colores exactos: cuerpo naranja coral (#f27d52 / #d95d39), auriculares azul marino/oscuro (#0c1e4a / #163d7a), franja superior crema (#fff4f7), ojos negros, mejillas rosadas.
+                -->
+                <svg id="clawdSvg" class="w-52 h-48 sm:w-64 sm:h-60 pixelated drop-shadow-md" viewBox="0 0 26 24" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Franja superior crema entre los auriculares y la cabeza -->
+                    <rect x="7" y="4" width="12" height="2" fill="#fff5f8"/>
+
+                    <!-- Diadema superior de los auriculares azules -->
+                    <rect x="7" y="2" width="12" height="1" fill="#091534"/>
+                    <rect x="6" y="3" width="14" height="1" fill="#0c2357"/>
+                    <rect x="7" y="3" width="12" height="1" fill="#18478f"/>
+                    <rect x="5" y="4" width="2" height="1" fill="#091534"/>
+                    <rect x="19" y="4" width="2" height="1" fill="#091534"/>
+                    <rect x="5" y="5" width="2" height="1" fill="#18478f"/>
+                    <rect x="19" y="5" width="2" height="1" fill="#18478f"/>
+
+                    <!-- Cuerpo principal naranja coral (Clawd) -->
+                    <rect x="6" y="6" width="14" height="11" fill="#f27a50"/>
+                    <!-- Sombra lateral izquierda sutil del cuerpo (como en el diseño original) -->
+                    <rect x="6" y="6" width="1" height="11" fill="#dc6138"/>
+                    <rect x="7" y="6" width="1" height="2" fill="#e56c42"/>
+
+                    <!-- Brazos laterales -->
+                    <!-- Brazo izquierdo -->
+                    <rect x="2" y="13" width="4" height="2" fill="#f27a50"/>
+                    <rect x="2" y="13" width="1" height="2" fill="#dc6138"/>
+                    <rect x="3" y="15" width="3" height="1" fill="#dc6138"/>
+                    <!-- Brazo derecho -->
+                    <rect x="20" y="13" width="4" height="2" fill="#f27a50"/>
+                    <rect x="23" y="13" width="1" height="2" fill="#dc6138"/>
+                    <rect x="20" y="15" width="3" height="1" fill="#dc6138"/>
+
+                    <!-- 4 Patitas inferiores -->
+                    <!-- Pata 1 -->
+                    <rect x="6" y="17" width="2" height="4" fill="#dc6138"/>
+                    <rect x="7" y="17" width="2" height="4" fill="#f27a50"/>
+                    <!-- Pata 2 -->
+                    <rect x="10" y="17" width="2" height="4" fill="#f27a50"/>
+                    <!-- Pata 3 -->
+                    <rect x="14" y="17" width="2" height="4" fill="#f27a50"/>
+                    <!-- Pata 4 -->
+                    <rect x="17" y="17" width="2" height="4" fill="#f27a50"/>
+                    <rect x="18" y="17" width="2" height="4" fill="#dc6138"/>
+
+                    <!-- Auricular izquierdo (copa azul oscura) -->
+                    <rect x="4" y="6" width="2" height="7" fill="#091534"/>
+                    <rect x="3" y="8" width="1" height="4" fill="#091534"/>
+                    <rect x="4" y="7" width="2" height="5" fill="#18478f"/>
+                    <rect x="5" y="7" width="1" height="5" fill="#0f2d61"/>
+                    <rect x="4" y="12" width="2" height="1" fill="#091534"/>
+                    <rect x="5" y="13" width="2" height="1" fill="#091534"/>
+
+                    <!-- Auricular derecho (copa azul oscura) -->
+                    <rect x="20" y="6" width="2" height="7" fill="#091534"/>
+                    <rect x="22" y="8" width="1" height="4" fill="#091534"/>
+                    <rect x="20" y="7" width="2" height="5" fill="#18478f"/>
+                    <rect x="20" y="7" width="1" height="5" fill="#0f2d61"/>
+                    <rect x="20" y="12" width="2" height="1" fill="#091534"/>
+                    <rect x="19" y="13" width="2" height="1" fill="#091534"/>
+
+                    <!-- Mejillas rosadas adorables -->
+                    <rect x="8" y="12" width="2" height="1" fill="#ff9ebb" opacity="0.85"/>
+                    <rect x="16" y="12" width="2" height="1" fill="#ff9ebb" opacity="0.85"/>
+
+                    <!-- OJOS NORMALES (visibles por defecto) -->
+                    <g id="eyesNormal">
+                        <rect x="8" y="10" width="2" height="1" fill="#111111"/>
+                        <rect x="16" y="10" width="2" height="1" fill="#111111"/>
+                    </g>
+
+                    <!-- OJOS ENAMORADOS (corazones pixel-art, ocultos por defecto) -->
+                    <g id="eyesLove" style="display: none;">
+                        <!-- Corazón izquierdo -->
+                        <rect x="7" y="9" width="1" height="1" fill="#ff2a6d"/>
+                        <rect x="9" y="9" width="1" height="1" fill="#ff2a6d"/>
+                        <rect x="7" y="10" width="3" height="1" fill="#ff2a6d"/>
+                        <rect x="8" y="11" width="1" height="1" fill="#ff2a6d"/>
+                        <rect x="7" y="9" width="1" height="1" fill="#ff85a2"/>
+                        <!-- Corazón derecho -->
+                        <rect x="16" y="9" width="1" height="1" fill="#ff2a6d"/>
+                        <rect x="18" y="9" width="1" height="1" fill="#ff2a6d"/>
+                        <rect x="16" y="10" width="3" height="1" fill="#ff2a6d"/>
+                        <rect x="17" y="11" width="1" height="1" fill="#ff2a6d"/>
+                        <rect x="16" y="9" width="1" height="1" fill="#ff85a2"/>
+                    </g>
+                </svg>
+            </div>
+            <!-- Sombra suave debajo de Clawd -->
+            <div class="clawd-shadow"></div>
+        </div>
+
+        <!-- Botón de acción principal: Alimentar al personaje -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button id="feedBtn" type="button"
+                class="kawaii-btn bg-[#ff7aa2] hover:bg-[#ff5d8f] text-white rounded-2xl px-6 py-3 text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+                <span>Darle de comer 🍓</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- === REPRODUCTOR DE MÚSICA COMPACTO EN LA PARTE INFERIOR === -->
+    <footer class="w-full max-w-xl z-20 mb-1">
+        <div class="pastel-panel rounded-2xl p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <button id="playPauseBtn" type="button"
+                    class="kawaii-btn bg-[#ff5d8f] hover:bg-[#e64778] text-white rounded-xl w-11 h-11 flex items-center justify-center shrink-0 text-lg"
+                    aria-label="Reproducir o pausar música">
+                    <span id="playPauseIcon">▶</span>
+                </button>
+                <div class="flex flex-col min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5">
+                        <span id="musicStatusDot" class="w-2 h-2 rounded-full bg-[#f4a2b8]"></span>
+                        <span id="trackTitle" class="font-pixel text-[11px] sm:text-xs text-[#5c2a3a] truncate">Cajita Romántica</span>
+                    </div>
+                    <span id="trackSubtitle" class="text-[11px] text-[#9c4c68] font-medium truncate">Presiona Play para escuchar ♪</span>
+                </div>
+            </div>
+
+            <!-- Selector de melodías o archivo propio -->
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                <select id="trackSelect"
+                    class="font-pixel text-[10px] bg-white border-2 border-[#5c2a3a] rounded-xl px-2 py-1.5 text-[#5c2a3a] outline-none cursor-pointer flex-1 sm:flex-none max-w-[160px]"
+                    aria-label="Elegir melodía">
+                    <option value="lullaby">♪ Cajita Romántica</option>
+                    <option value="musicbox">♪ Estrella Dulce</option>
+                    <option value="custom" id="customOption" disabled>♫ Tu canción</option>
+                </select>
+
+                <label for="audioUpload"
+                    class="kawaii-btn bg-[#fff0f5] hover:bg-white text-[#5c2a3a] rounded-xl px-2.5 py-1.5 text-[10px] cursor-pointer whitespace-nowrap"
+                    title="Cargar archivo de audio (.mp3, .wav)">
+                    📂 Subir
+                </label>
+                <input id="audioUpload" type="file" accept="audio/*" class="hidden">
+            </div>
+        </div>
+    </footer>
+
+    <!-- === MODAL / CARTEL DE CUMPLEAÑOS === -->
+    <div id="birthdayOverlay" class="card-overlay fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none">
+        <div class="birthday-card relative w-full max-w-md bg-[#fff5f8] rounded-3xl p-6 sm:p-8 text-center">
+            <!-- Botón cerrar -->
+            <button id="closeCardBtn" type="button"
+                class="absolute -top-3 -right-3 w-9 h-9 kawaii-btn bg-white text-[#c9184a] rounded-full flex items-center justify-center text-sm font-bold"
+                aria-label="Cerrar cartel">
+                ✕
+            </button>
+
+            <!-- Corazones decorativos en las esquinas -->
+            <div class="flex justify-center gap-2 mb-3 text-lg" aria-hidden="true">
+                <span class="animate-pulse">💗</span>
+                <span>✨</span>
+                <span class="animate-pulse">💗</span>
+            </div>
+
+            <!-- Mensaje principal de cumpleaños -->
+            <h1 class="font-pixel-title text-lg sm:text-2xl text-[#e6396b] leading-relaxed mb-4 drop-shadow-sm">
+                ¡Feliz cumple! 💗
+            </h1>
+
+            <!-- Contenedor para el mensaje secreto "Te quiero mucho 💗" -->
+            <div id="secretMessageBox" class="min-h-[60px] flex flex-col items-center justify-center my-3">
+                <p id="enterHint" class="font-pixel text-[11px] sm:text-xs text-[#9c4c68] bg-[#ffe0ea] border-2 border-[#f4a2b8] rounded-full px-4 py-1.5 animate-pulse">
+                    Presiona ENTER ✨
+                </p>
+                <p id="loveMessage" class="hidden font-pixel text-sm sm:text-lg text-[#c9184a] leading-relaxed"></p>
+            </div>
+
+            <!-- Botón alternativo para celulares (equivalente a presionar ENTER) -->
+            <button id="revealLoveBtn" type="button"
+                class="mt-2 kawaii-btn bg-[#ff7aa2] hover:bg-[#ff5d8f] text-white rounded-2xl px-4 py-2 text-xs sm:hidden">
+                Ver mensaje secreto 💌
+            </button>
+
+            <div class="mt-4 pt-3 border-t-2 border-dashed border-[#f4b6c8] text-xs text-[#8f4c63] font-semibold">
+                Hecho con mucho cariño para ti
+            </div>
+        </div>
+    </div>
+
+    <!-- Elemento de audio para archivos personalizados -->
+    <audio id="customAudioPlayer" loop></audio>
+
+    <script>
+        /* =====================================================================
+           1. ESTADO GLOBAL DE LA APLICACIÓN
+        ===================================================================== */
+        const state = {
+            characterClicks: 0,       // Controla el 1er clic (enamorado) y 2do clic (cartel)
+            loveEyesTimeout: null,
+            isCardVisible: false,
+            secretRevealed: false,
+            foodCount: 0,
+            happiness: 1,             // De 1 a 5 corazones
+            isMuted: false,
+            isPlaying: false,
+            currentTrack: 'lullaby',  // 'lullaby' | 'musicbox' | 'custom'
+            customAudioUrl: null,
+            musicNoteInterval: null,
+            synthLoopTimer: null,
+            noteStep: 0
+        };
+
+        /* =====================================================================
+           2. REFERENCIAS AL DOM
+        ===================================================================== */
+        const bubbleLayer = document.getElementById('bubbleLayer');
+        const sparkleLayer = document.getElementById('sparkleLayer');
+        const clawdWrapper = document.getElementById('clawdWrapper');
+        const characterFxLayer = document.getElementById('characterFxLayer');
+        const eyesNormal = document.getElementById('eyesNormal');
+        const eyesLove = document.getElementById('eyesLove');
+        const hintText = document.getElementById('hintText');
+
+        const feedBtn = document.getElementById('feedBtn');
+        const foodCounter = document.getElementById('foodCounter');
+        const happinessHearts = document.getElementById('happinessHearts');
+
+        const birthdayOverlay = document.getElementById('birthdayOverlay');
+        const closeCardBtn = document.getElementById('closeCardBtn');
+        const enterHint = document.getElementById('enterHint');
+        const loveMessage = document.getElementById('loveMessage');
+        const revealLoveBtn = document.getElementById('revealLoveBtn');
+
+        const muteToggleBtn = document.getElementById('muteToggleBtn');
+        const muteIcon = document.getElementById('muteIcon');
+        const muteLabel = document.getElementById('muteLabel');
+
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playPauseIcon = document.getElementById('playPauseIcon');
+        const musicStatusDot = document.getElementById('musicStatusDot');
+        const trackSelect = document.getElementById('trackSelect');
+        const trackTitle = document.getElementById('trackTitle');
+        const trackSubtitle = document.getElementById('trackSubtitle');
+        const audioUpload = document.getElementById('audioUpload');
+        const customOption = document.getElementById('customOption');
+        const customAudioPlayer = document.getElementById('customAudioPlayer');
+
+        /* =====================================================================
+           3. MOTOR DE SONIDO (WEB AUDIO API)
+           Genera efectos tiernos y melodías de cajita musical sin archivos externos
+        ===================================================================== */
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, duration, type = 'sine', volume = 0.08, delay = 0) {
+            if (state.isMuted) return;
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+
+                gain.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + delay + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(ctx.currentTime + delay);
+                osc.stop(ctx.currentTime + delay + duration + 0.03);
+            } catch (e) {
+                // Ignorar errores de audio en navegadores restringidos
+            }
+        }
+
+        // Sonido adorable al enamorarse
+        function playLoveChime() {
+            playTone(587.33, 0.2, 'triangle', 0.09, 0);     // D5
+            playTone(783.99, 0.22, 'triangle', 0.09, 0.08); // G5
+            playTone(1046.5, 0.35, 'sine', 0.08, 0.16);     // C6
+        }
+
+        // Sonido suave al abrir la tarjeta de cumpleaños
+        function playCardChime() {
+            playTone(523.25, 0.2, 'triangle', 0.08, 0);
+            playTone(659.25, 0.2, 'triangle', 0.08, 0.09);
+            playTone(783.99, 0.25, 'triangle', 0.08, 0.18);
+            playTone(1046.5, 0.45, 'sine', 0.09, 0.28);
+        }
+
+        // Sonido tierno al comer la frutilla
+        function playEatSound() {
+            playTone(440, 0.08, 'square', 0.035, 0);
+            playTone(587.33, 0.09, 'square', 0.035, 0.09);
+            playTone(783.99, 0.18, 'triangle', 0.08, 0.18);
+        }
+
+        // Sonido suave al revelar "Te quiero mucho"
+        function playSecretSound() {
+            const notes = [659.25, 783.99, 987.77, 1318.51];
+            notes.forEach((n, idx) => playTone(n, 0.3, 'sine', 0.07, idx * 0.11));
+        }
+
+        /* =====================================================================
+           4. DECORACIÓN DE FONDO: CORAZONES BURBUJA 3D Y ESTRELLITAS
+        ===================================================================== */
+        function createBubbleHeartSVG(variant) {
+            const id = 'bg-' + Math.random().toString(36).slice(2, 9);
+            const c1 = variant === 0 ? '#ffffff' : '#ffe5ec';
+            const c2 = variant === 0 ? '#ff85a2' : '#ff4d88';
+            const c3 = variant === 0 ? 'rgba(255, 133, 162, 0.35)' : 'rgba(255, 93, 143, 0.65)';
+
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <defs>
+                        <radialGradient id="${id}" cx="32%" cy="28%" r="70%">
+                            <stop offset="0%" stop-color="${c1}" stop-opacity="0.95"/>
+                            <stop offset="45%" stop-color="${c2}" stop-opacity="0.55"/>
+                            <stop offset="100%" stop-color="${c3}" stop-opacity="0.75"/>
+                        </radialGradient>
+                    </defs>
+                    <path d="M32 54 C32 54 8 38 8 21 C8 12 15 6 23 6 C28 6 31 9 32 13 C33 9 36 6 41 6 C49 6 56 12 56 21 C56 38 32 54 32 54 Z"
+                          fill="url(#${id})" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+                    <!-- Brillo 3D tipo burbuja -->
+                    <ellipse cx="21" cy="18" rx="6" ry="3.2" transform="rotate(-32 21 18)" fill="rgba(255,255,255,0.85)"/>
+                    <circle cx="16" cy="25" r="1.8" fill="rgba(255,255,255,0.75)"/>
+                </svg>
+            `;
+        }
+
+        function spawnBackgroundDecorations() {
+            // 18 corazones burbuja con distintos tamaños, opacidades y velocidades
+            const bubbleCount = 18;
+            for (let i = 0; i < bubbleCount; i++) {
+                const el = document.createElement('div');
+                el.className = 'bubble-heart';
+                const size = 28 + Math.random() * 52;
+                const left = Math.random() * 96;
+                const duration = 12 + Math.random() * 14;
+                const delay = -(Math.random() * duration);
+                const drift = (Math.random() - 0.5) * 60;
+                const opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+
+                el.style.width = `${size}px`;
+                el.style.height = `${size}px`;
+                el.style.left = `${left}%`;
+                el.style.animationDuration = `${duration}s`;
+                el.style.animationDelay = `${delay}s`;
+                el.style.setProperty('--drift-x', `${drift}px`);
+                el.style.setProperty('--bubble-opacity', opacity);
+
+                el.innerHTML = createBubbleHeartSVG(i % 2);
+                bubbleLayer.appendChild(el);
+            }
+
+            // 16 estrellitas / destellos suaves
+            const sparkleCount = 16;
+            for (let i = 0; i < sparkleCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'sparkle-star';
+                const size = 10 + Math.random() * 14;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${5 + Math.random() * 90}%`;
+                star.style.top = `${5 + Math.random() * 88}%`;
+                star.style.animationDuration = `${2 + Math.random() * 3}s`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+
+                star.innerHTML = `
+                    <svg viewBox="0 0 12 12" class="w-full h-full pixelated">
+                        <rect x="5" y="1" width="2" height="10" fill="#ffffff"/>
+                        <rect x="1" y="5" width="10" height="2" fill="#ffffff"/>
+                        <rect x="5" y="5" width="2" height="2" fill="#ffe5ec"/>
+                    </svg>
+                `;
+                sparkleLayer.appendChild(star);
+            }
+        }
+
+        /* =====================================================================
+           5. EFECTOS VISUALES SOBRE EL PERSONAJE
+        ===================================================================== */
+        function showLoveEyes(duration = 2600) {
+            eyesNormal.style.display = 'none';
+            eyesLove.style.display = 'inline';
+
+            if (state.loveEyesTimeout) clearTimeout(state.loveEyesTimeout);
+            state.loveEyesTimeout = setTimeout(() => {
+                eyesLove.style.display = 'none';
+                eyesNormal.style.display = 'inline';
+            }, duration);
+        }
+
+        function spawnHeartBurst(count = 7) {
+            const heartColors = ['#ff2a6d', '#ff5d8f', '#ff85a2', '#ffb3c6'];
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'floating-particle';
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                const dist = 45 + Math.random() * 55;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist - 35;
+
+                p.style.left = '50%';
+                p.style.top = '32%';
+                p.style.setProperty('--tx', `${tx}px`);
+                p.style.setProperty('--ty', `${ty}px`);
+
+                const color = heartColors[i % heartColors.length];
+                p.innerHTML = `
+                    <svg class="w-5 h-5 pixelated" viewBox="0 0 7 6" fill="${color}">
+                        <rect x="1" y="0" width="2" height="1"/>
+                        <rect x="4" y="0" width="2" height="1"/>
+                        <rect x="0" y="1" width="7" height="2"/>
+                        <rect x="1" y="3" width="5" height="1"/>
+                        <rect x="2" y="4" width="3" height="1"/>
+                        <rect x="3" y="5" width="1" height="1"/>
+                    </svg>
+                `;
+                characterFxLayer.appendChild(p);
+                setTimeout(() => p.remove(), 1350);
+            }
+        }
+
+        function spawnMusicNote() {
+            const note = document.createElement('div');
+            note.className = 'music-note-particle';
+            const side = Math.random() > 0.5 ? 1 : -1;
+            const startX = side > 0 ? 78 : 14;
+            note.style.left = `${startX}%`;
+            note.style.top = `${18 + Math.random() * 14}%`;
+            note.style.setProperty('--nx', `${side * (15 + Math.random() * 25)}px`);
+
+            const color = Math.random() > 0.5 ? '#ff5d8f' : '#ffb703';
+            note.innerHTML = `
+                <svg class="w-5 h-5 pixelated" viewBox="0 0 8 8" fill="${color}">
+                    <rect x="3" y="1" width="4" height="1"/>
+                    <rect x="3" y="2" width="1" height="4"/>
+                    <rect x="6" y="2" width="1" height="3"/>
+                    <rect x="1" y="5" width="3" height="2"/>
+                    <rect x="4" y="4" width="3" height="2"/>
+                </svg>
+            `;
+            characterFxLayer.appendChild(note);
+            setTimeout(() => note.remove(), 1650);
+        }
+
+        /* =====================================================================
+           6. INTERACCIÓN SECUENCIAL CON EL PERSONAJE
+        ===================================================================== */
+        function handleCharacterClick() {
+            state.characterClicks += 1;
+            showLoveEyes(2800);
+            spawnHeartBurst(8);
+
+            if (state.characterClicks === 1) {
+                playLoveChime();
+                hintText.textContent = '¡Me enamoraste! Tócame una vez más 💗';
+            } else if (state.characterClicks === 2) {
+                playCardChime();
+                openBirthdayCard();
+                hintText.textContent = '¡Feliz cumple! Puedes seguir tocándome ✨';
+            } else {
+                playLoveChime();
+            }
+        }
+
+        clawdWrapper.addEventListener('click', handleCharacterClick);
+        clawdWrapper.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleCharacterClick();
+            }
+        });
+
+        /* =====================================================================
+           7. CARTEL DE CUMPLEAÑOS Y MENSAJE SECRETO (TECLA ENTER)
+        ===================================================================== */
+        function openBirthdayCard() {
+            state.isCardVisible = true;
+            birthdayOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            birthdayOverlay.classList.add('visible');
+        }
+
+        function closeBirthdayCard() {
+            state.isCardVisible = false;
+            birthdayOverlay.classList.remove('visible');
+            birthdayOverlay.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        function revealSecretMessage() {
+            if (!state.isCardVisible || state.secretRevealed) return;
+            state.secretRevealed = true;
+            playSecretSound();
+
+            enterHint.classList.add('hidden');
+            revealLoveBtn.classList.add('hidden');
+            loveMessage.classList.remove('hidden');
+
+            const fullText = 'Te quiero mucho 💗';
+            let idx = 0;
+            loveMessage.innerHTML = '<span class="typewriter-cursor"></span>';
+
+            const typer = setInterval(() => {
+                idx++;
+                const slice = fullText.slice(0, idx);
+                loveMessage.innerHTML = `${slice}<span class="typewriter-cursor"></span>`;
+                if (idx >= fullText.length) {
+                    clearInterval(typer);
+                    setTimeout(() => {
+                        loveMessage.textContent = fullText;
+                    }, 900);
+                }
+            }, 95);
+
+            // Mini corazones celebrando el mensaje
+            spawnHeartBurst(10);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && state.isCardVisible && !state.secretRevealed) {
+                e.preventDefault();
+                revealSecretMessage();
+            } else if (e.key === 'Escape' && state.isCardVisible) {
+                closeBirthdayCard();
+            }
+        });
+
+        closeCardBtn.addEventListener('click', closeBirthdayCard);
+        revealLoveBtn.addEventListener('click', revealSecretMessage);
+        birthdayOverlay.addEventListener('click', (e) => {
+            if (e.target === birthdayOverlay) closeBirthdayCard();
+        });
+
+        /* =====================================================================
+           8. ALIMENTAR AL PERSONAJE (FRUTILLAS PIXEL-ART)
+        ===================================================================== */
+        function renderHappinessHearts() {
+            happinessHearts.innerHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                const filled = i <= state.happiness;
+                const svg = document.createElement('span');
+                svg.innerHTML = `
+                    <svg class="w-4 h-4 pixelated transition-transform duration-300 ${filled ? 'scale-110' : 'opacity-40'}" viewBox="0 0 7 6" fill="${filled ? '#ff4d88' : '#d8b4be'}">
+                        <rect x="1" y="0" width="2" height="1"/>
+                        <rect x="4" y="0" width="2" height="1"/>
+                        <rect x="0" y="1" width="7" height="2"/>
+                        <rect x="1" y="3" width="5" height="1"/>
+                        <rect x="2" y="4" width="3" height="1"/>
+                        <rect x="3" y="5" width="1" height="1"/>
+                    </svg>
+                `;
+                happinessHearts.appendChild(svg);
+            }
+        }
+
+        function feedCharacter() {
+            const btnRect = feedBtn.getBoundingClientRect();
+            const clawdRect = clawdWrapper.getBoundingClientRect();
+
+            // Crear frutilla pixel-art voladora
+            const berry = document.createElement('div');
+            berry.className = 'flying-strawberry';
+            berry.style.left = `${btnRect.left + btnRect.width / 2 - 18}px`;
+            berry.style.top = `${btnRect.top - 10}px`;
+            berry.style.transform = 'scale(1) rotate(-10deg)';
+            berry.innerHTML = `
+                <svg class="w-9 h-9 pixelated drop-shadow-md" viewBox="0 0 12 12" fill="none">
+                    <rect x="4" y="1" width="4" height="1" fill="#4ea84e"/>
+                    <rect x="3" y="2" width="6" height="1" fill="#63c74d"/>
+                    <rect x="5" y="0" width="2" height="1" fill="#3a7d3a"/>
+                    <rect x="2" y="3" width="8" height="2" fill="#ff4d6d"/>
+                    <rect x="2" y="5" width="8" height="2" fill="#ff4d6d"/>
+                    <rect x="3" y="7" width="6" height="2" fill="#e63956"/>
+                    <rect x="4" y="9" width="4" height="1" fill="#e63956"/>
+                    <rect x="5" y="10" width="2" height="1" fill="#c9184a"/>
+                    <rect x="4" y="4" width="1" height="1" fill="#fff0f3"/>
+                    <rect x="7" y="4" width="1" height="1" fill="#ffe5ec"/>
+                    <rect x="5" y="6" width="1" height="1" fill="#ffe5ec"/>
+                    <rect x="7" y="7" width="1" height="1" fill="#ffe5ec"/>
+                </svg>
+            `;
+            document.body.appendChild(berry);
+
+            // Animar hacia el centro del personaje
+            requestAnimationFrame(() => {
+                berry.style.left = `${clawdRect.left + clawdRect.width / 2 - 18}px`;
+                berry.style.top = `${clawdRect.top + clawdRect.height / 2 - 18}px`;
+                berry.style.transform = 'scale(0.6) rotate(20deg)';
+                berry.style.opacity = '0.2';
+            });
+
+            // Reacción feliz al recibir la frutilla
+            setTimeout(() => {
+                berry.remove();
+                playEatSound();
+
+                state.foodCount += 1;
+                foodCounter.textContent = `Frutillas: ${state.foodCount}`;
+                state.happiness = Math.min(5, Math.floor(state.foodCount / 2) + 1);
+                renderHappinessHearts();
+
+                clawdWrapper.classList.remove('happy-jump');
+                void clawdWrapper.offsetWidth; // Reiniciar animación
+                clawdWrapper.classList.add('happy-jump');
+                setTimeout(() => clawdWrapper.classList.remove('happy-jump'), 600);
+
+                showLoveEyes(1600);
+                spawnHeartBurst(6);
+            }, 520);
+        }
+
+        feedBtn.addEventListener('click', feedCharacter);
+
+        /* =====================================================================
+           9. REPRODUCTOR DE MÚSICA (CHIPTUNE / CAJITA MUSICAL + AUDIO PROPIO)
+        ===================================================================== */
+        const melodies = {
+            lullaby: [
+                // Melodía suave estilo cajita musical romántica (C mayor)
+                523.25, 659.25, 783.99, 659.25,
+                587.33, 698.46, 880.00, 698.46,
+                523.25, 659.25, 783.99, 1046.50,
+                987.77, 783.99, 659.25, 587.33
+            ],
+            musicbox: [
+                // Segunda melodía "Estrella Dulce"
+                659.25, 659.25, 783.99, 987.77,
+                880.00, 783.99, 659.25, 523.25,
+                587.33, 659.25, 783.99, 659.25,
+                587.33, 523.25, 523.25, 0
+            ]
+        };
+
+        function startSynthMelody() {
+            stopSynthMelody();
+            state.noteStep = 0;
+            const seq = melodies[state.currentTrack] || melodies.lullaby;
+
+            state.synthLoopTimer = setInterval(() => {
+                if (!state.isPlaying || state.currentTrack === 'custom') return;
+                const freq = seq[state.noteStep % seq.length];
+                if (freq > 0) {
+                    // Nota de melodía suave tipo cajita musical
+                    playTone(freq, 0.42, 'sine', 0.055, 0);
+                    playTone(freq * 2, 0.18, 'triangle', 0.015, 0);
+                }
+                state.noteStep++;
+            }, 430);
+        }
+
+        function stopSynthMelody() {
+            if (state.synthLoopTimer) {
+                clearInterval(state.synthLoopTimer);
+                state.synthLoopTimer = null;
+            }
+        }
+
+        function updateMusicVisuals() {
+            if (state.isPlaying) {
+                playPauseIcon.textContent = '⏸';
+                musicStatusDot.classList.remove('bg-[#f4a2b8]');
+                musicStatusDot.classList.add('bg-[#ff2a6d]', 'animate-ping');
+                trackSubtitle.textContent = 'Escuchando música ♪';
+                clawdWrapper.classList.add('music-bobbing');
+
+                if (!state.musicNoteInterval) {
+                    state.musicNoteInterval = setInterval(spawnMusicNote, 650);
+                }
+            } else {
+                playPauseIcon.textContent = '▶';
+                musicStatusDot.classList.remove('bg-[#ff2a6d]', 'animate-ping');
+                musicStatusDot.classList.add('bg-[#f4a2b8]');
+                trackSubtitle.textContent = 'Presiona Play para escuchar ♪';
+                clawdWrapper.classList.remove('music-bobbing');
+
+                if (state.musicNoteInterval) {
+                    clearInterval(state.musicNoteInterval);
+                    state.musicNoteInterval = null;
+                }
+            }
+        }
+
+        function togglePlay() {
+            if (state.isPlaying) {
+                state.isPlaying = false;
+                stopSynthMelody();
+                customAudioPlayer.pause();
+            } else {
+                state.isPlaying = true;
+                getAudioContext();
+                if (state.currentTrack === 'custom' && state.customAudioUrl) {
+                    customAudioPlayer.play().catch(() => {});
+                } else {
+                    startSynthMelody();
+                }
+                spawnMusicNote();
+            }
+            updateMusicVisuals();
+        }
+
+        playPauseBtn.addEventListener('click', togglePlay);
+
+        trackSelect.addEventListener('change', (e) => {
+            state.currentTrack = e.target.value;
+            const labels = {
+                lullaby: 'Cajita Romántica',
+                musicbox: 'Estrella Dulce',
+                custom: customOption.textContent.replace('♫ ', '')
+            };
+            trackTitle.textContent = labels[state.currentTrack] || 'Música';
+
+            if (state.isPlaying) {
+                stopSynthMelody();
+                customAudioPlayer.pause();
+                if (state.currentTrack === 'custom' && state.customAudioUrl) {
+                    customAudioPlayer.play().catch(() => {});
+                } else {
+                    startSynthMelody();
+                }
+            }
+        });
+
+        audioUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            if (state.customAudioUrl) URL.revokeObjectURL(state.customAudioUrl);
+            state.customAudioUrl = URL.createObjectURL(file);
+            customAudioPlayer.src = state.customAudioUrl;
+
+            const shortName = file.name.replace(/\.[^/.]+$/, '').slice(0, 18);
+            customOption.textContent = `♫ ${shortName}`;
+            customOption.disabled = false;
+            trackSelect.value = 'custom';
+            state.currentTrack = 'custom';
+            trackTitle.textContent = shortName;
+
+            if (state.isPlaying) {
+                stopSynthMelody();
+                customAudioPlayer.play().catch(() => {});
+            } else {
+                togglePlay();
+            }
+        });
+
+        /* =====================================================================
+           10. BOTÓN DE SILENCIAR / ACTIVAR SONIDO
+        ===================================================================== */
+        muteToggleBtn.addEventListener('click', () => {
+            state.isMuted = !state.isMuted;
+            muteIcon.textContent = state.isMuted ? '🔇' : '🔊';
+            muteLabel.textContent = state.isMuted ? 'Silencio' : 'Sonido';
+            customAudioPlayer.muted = state.isMuted;
+        });
+
+        /* =====================================================================
+           11. INICIALIZACIÓN
+        ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            spawnBackgroundDecorations();
+            renderHappinessHearts();
+        });
+    </script>
+</body>
+</html>
